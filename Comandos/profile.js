@@ -33,13 +33,44 @@ prototype = {
       .setThumbnail(discorduser.user.displayAvatarURL())
       .setTitle(discorduser.displayName)
       .addFields(
-        { name: "Currency", value: user.currency.toString() + system.currency },
-        { name: "Income", value: user.pay().toString() + system.currency, inline: true },
+        { name: "Currency", value: system.currency + user.currency.toString() + await findRank(user._id) },
+        { name: "Income", value: system.currency + user.pay().toString() , inline: true },
         { name: "XP", value: user.xp.toString(), inline: true },
         { name: "Lvl", value: user.lvl.toString(), inline: true },
-        { name: "Boxes", value: user.cajas.toString() + "📦", inline: true }
+        { name: "Boxes", value: "📦" + user.cajas.toString(), inline: true }
       );
     message.channel.send({ embeds: [embed] })
+
+    async function findRank(userid) {
+      let users = (await system.mongoclient.users.find({
+          _id: {
+            '$ne': client.user.id,
+          },
+          currency: {
+            '$gt': 0,
+          }
+        })
+        .sort({
+          currency: -1,
+        })
+        .toArray())
+        .map((u) => 
+          u._id
+        )
+
+      let rank = (users.indexOf(userid) + 1)
+
+      switch (rank) {
+        case 1:
+          return "🥇";
+        case 2:
+          return "🥈";
+        case 3:
+          return "🥉";
+        default:
+          return " #" + rank;
+      }
+    }
   }
 }
 

@@ -279,9 +279,7 @@ client.once('ready', async () => {
         if (isTax(timer)) {
           await handleTaxes(timer);
           continue;
-        }
-
-        else {
+        } else {
           let isHandled = await handleTimer(timer) //if timer was already dealt 
           if (isHandled) continue;
           await doTimerLogic(timer);
