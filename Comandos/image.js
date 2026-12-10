@@ -3,15 +3,38 @@ const https = require("https");
 var bt;
 
 prototype = {
-  alias: ["image"], //nombre del comando
+  alias: ["image", "img", "images"], //nombre del comando
   descripcion: "Check ping!", // que hace
-  costo: 0, //cuanto cuesta
+  costo: 5, //cuanto cuesta
   testing: false, //se está probando?
   callback: async (args, message, client, system) => {
     bt = system.braveKey;
-    const results = await imageSearch("9", 1);
+    query = args.join(" ");
+    const results = await imageSearch(query, 1);
+
+    const image = results[0];
+
+    let embed = new system.embed()
+      .setColor(message.member.displayColor)
+      .setURL(image.url)
+      .setTitle(image.title.toString().slice(0, 50) + (image.title.toString().length > 50 ? "..." : ""))
+      .setImage(image.thumbnail.toString())
+      .setFooter({ text: getRandomMessage(), iconURL: "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/brave-browser-icon.png"});
+    message.channel.send({ embeds: [embed] })
+
     console.log(results);
   }
+}
+
+function getRandomMessage() {
+  list = [
+    "me pican los cocos",
+    "Brave Browser",
+    "Lolced = Gay",
+    "Monogatari no es tan pedo como parece",
+    "Leanse \"My Dearest Self With Aforethought Malice\""
+  ]
+  return list[~~(list.length * Math.random())]
 }
 
 function imageSearch(query, count = 10) {
