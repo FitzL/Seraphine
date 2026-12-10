@@ -14,15 +14,18 @@ prototype = {
 
     const image = results[0];
 
+    imageTitle = image.title.toString().slice(0, 50) + (image.title.toString().length > 50 ? "..." : "");
+    if (imageTitle.length < 1) imageTitle = query;
+
+    console.log(image);
+
     let embed = new system.embed()
       .setColor(message.member.displayColor)
       .setURL(image.url)
-      .setTitle(image.title.toString().slice(0, 50) + (image.title.toString().length > 50 ? "..." : ""))
+      .setTitle()
       .setImage(image.thumbnail.toString())
       .setFooter({ text: getRandomMessage(), iconURL: "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/brave-browser-icon.png"});
     message.channel.send({ embeds: [embed] })
-
-    console.log(results);
   }
 }
 
