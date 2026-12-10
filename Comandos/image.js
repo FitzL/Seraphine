@@ -1,5 +1,6 @@
 ﻿const { Command } = require("../modulos/MCommand.js");
 const https = require("https");
+var bt;
 
 prototype = {
   alias: ["image", "img", "images"], //nombre del comando
@@ -7,6 +8,7 @@ prototype = {
   costo: 5, //cuanto cuesta
   testing: false, //se está probando?
   callback: async (args, message, client, system) => {
+    bt = system.braveKey;
     query = args.join(" ");
     const results = await imageSearch(query, 1, system.braveKey);
 
@@ -35,7 +37,7 @@ function getRandomMessage() {
   return list[~~(list.length * Math.random())]
 }
 
-function imageSearch(query, count = 10, bt) {
+function imageSearch(query, count = 10) {
   return new Promise((resolve, reject) => {
     const params = new URLSearchParams({
       q: query,
